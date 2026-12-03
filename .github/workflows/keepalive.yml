@@ -1,0 +1,23 @@
+name: keep the account server awake
+# The free Supabase plan pauses a project after a week with little use; a small query every
+# 3 days keeps the sign-in and activation keys working.
+on:
+  schedule:
+    - cron: '17 6 */3 * *'
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ask the database for the time
+        env:
+          URL: https://tkcwudpzpopltnavdnan.supabase.co
+          KEY: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRrY3d1ZHB6cG9wbHRuYXZkbmFuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ1MTk0OTQsImV4cCI6MjExMDA5NTQ5NH0.InJDwTYNzhpr90Bu4dpycNgcjeb5XNsdqbemW1lET8w
+        run: |
+          for i in 1 2 3; do
+            out=$(curl -sS -m 30 -w ' %{http_code}' -X POST "$URL/rest/v1/rpc/keepalive" -H "apikey: $KEY" -H "Authorization: Bearer $KEY" -H 'Content-Type: application/json' -d '{}') && echo "$out" && case "$out" in *" 200") exit 0;; esac
+            sleep 20
+          done
+          echo "::error::The account server did not answer. It may be paused: open supabase.com/dashboard and press Restore."
+          exit 1
