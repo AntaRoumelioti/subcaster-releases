@@ -1,4 +1,14 @@
 {
+  "2.4.14": {
+    "el": [
+      "Το κουμπί «Συνέχεια με Google» φαίνεται πάντα στην οθόνη σύνδεσης (σε δίκτυα δουλειάς μπορεί να έλειπε).",
+      "Αν η σελίδα της Google δεν ανοίγει, εμφανίζεται μήνυμα αντί για κενό παράθυρο."
+    ],
+    "en": [
+      "The \"Continue with Google\" button is always shown on the sign-in screen (it could be missing on work networks).",
+      "If the Google page cannot open, a message is shown instead of a blank window."
+    ]
+  },
   "2.4.13": {
     "el": [
       "Νέα αρχική οθόνη: το ραβδί αναδύεται στο κέντρο και το όνομα γράφεται σαν υπότιτλος, με τονισμένο το «caster».",
