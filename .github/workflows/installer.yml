@@ -23,7 +23,7 @@ jobs:
         shell: bash
         run: |
           cat input/parts/app.zip.* > app.zip
-          mkdir -p app && cd app && unzip -q ../app.zip && ls
+          mkdir -p app && cd app && 7z x -y ../app.zip > /dev/null && ls . Subcaster
       - name: Installer
         shell: bash
         run: |
