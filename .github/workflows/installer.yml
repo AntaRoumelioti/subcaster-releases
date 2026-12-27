@@ -24,6 +24,11 @@ jobs:
         run: |
           cat input/parts/app.zip.* > app.zip
           mkdir -p app && cd app && 7z x -y ../app.zip > /dev/null && ls . Subcaster
+      - name: Every code file must be protected
+        shell: bash
+        run: |
+          cd app/Subcaster/resources/app
+          for f in *.js src/*.js src/*/*.js; do grep -q "_0x" "$f" || { echo "::error::$f is not protected"; exit 1; }; done; echo all protected
       - name: Installer
         shell: bash
         run: |
