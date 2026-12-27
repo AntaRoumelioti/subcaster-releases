@@ -1,96 +1,114 @@
 {
-  "2.4.14": {
-    "el": [
-      "Το κουμπί «Συνέχεια με Google» φαίνεται πάντα στην οθόνη σύνδεσης (σε δίκτυα δουλειάς μπορεί να έλειπε).",
-      "Αν η σελίδα της Google δεν ανοίγει, εμφανίζεται μήνυμα αντί για κενό παράθυρο."
-    ],
-    "en": [
-      "The \"Continue with Google\" button is always shown on the sign-in screen (it could be missing on work networks).",
-      "If the Google page cannot open, a message is shown instead of a blank window."
-    ]
-  },
-  "2.4.13": {
-    "el": [
-      "Νέα αρχική οθόνη: το ραβδί αναδύεται στο κέντρο και το όνομα γράφεται σαν υπότιτλος, με τονισμένο το «caster».",
-      "Ο ήχος και το animation ξεκινούν μαζί, μόλις εμφανιστεί το παράθυρο."
-    ],
-    "en": [
-      "New start screen: the staff rises in the centre and the name is written like a subtitle, with \"caster\" highlighted.",
-      "Sound and animation start together, as soon as the window appears."
-    ]
-  },
-  "2.4.12": {
-    "el": [
-      "Στη φόρτωση οι γραμμές υποτίτλων βγαίνουν πιο χαμηλά από το ραβδί."
-    ],
-    "en": [
-      "While loading, the subtitle lines come out lower from the staff."
-    ]
-  },
-  "2.4.11": {
-    "el": [
-      "Νέος υπότιτλος με το χέρι: κουμπί «＋ Υπότιτλος» κάτω από το βίντεο, ή διπλό κλικ σε κενό σημείο της γραμμής χρόνου.",
-      "Το Ctrl+Z / Ctrl+Y δουλεύουν και με ελληνικό πληκτρολόγιο."
-    ],
-    "en": [
-      "Add a caption by hand: \"＋ Caption\" under the video, or double-click an empty spot on the timeline.",
-      "Ctrl+Z / Ctrl+Y also work with the Greek keyboard."
-    ]
-  },
-  "2.4.10": {
-    "el": [
-      "Διόρθωση: οι αυτόματες ενημερώσεις κατεβαίνουν κανονικά (πριν σταματούσαν χωρίς μήνυμα)."
-    ],
-    "en": [
-      "Fix: automatic updates now download (before, they stopped without a message)."
-    ]
-  },
-  "2.4.9": {
-    "el": [
-      "Όταν βγαίνει νέα έκδοση, η εφαρμογή σε ρωτάει πρώτα, σου λέει τι νέο έχει και δείχνει την πρόοδο της λήψης.",
-      "Ρυθμίσεις → Ενημερώσεις: η έκδοσή σου, η τελευταία έκδοση και κουμπί «Έλεγχος για ενημερώσεις»."
-    ],
-    "en": [
-      "When a new version comes out, the app asks first, tells you what's new and shows the download progress.",
-      "Settings → Updates: your version, the latest version and a \"Check for updates\" button."
-    ]
-  },
-  "2.4.8": {
-    "el": [
-      "Ήχος του ραβδιού όταν ανοίγει η εφαρμογή (κλείνει στις Ρυθμίσεις).",
-      "Στη φόρτωση το ραβδί «γράφει» υπότιτλους."
-    ],
-    "en": [
-      "Staff sound when the app opens (can be turned off in Settings).",
-      "While loading, the staff casts subtitle lines."
-    ]
-  },
-  "2.4.7": {
-    "el": [
-      "Ορθογραφία με βάση το νόημα: το τοπικό AI διορθώνει λέξεις που ακούγονται ίδια (σχόλιο/σχολείο, τύχη/τείχη).",
-      "Νέο προεπιλεγμένο θέμα: Αμέθυστος φωτεινό."
-    ],
-    "en": [
-      "Spelling from context: the local AI fixes Greek words that sound the same.",
-      "New default theme: Amethyst light."
-    ]
-  },
-  "2.4.6": {
-    "el": [
-      "Η οθόνη σύνδεσης δείχνει πότε είναι έτοιμη μια ενημέρωση."
-    ],
-    "en": [
-      "The sign-in screen shows when an update is ready."
-    ]
-  },
-  "2.4.5": {
-    "el": [
-      "Διόρθωση: η «Ενεργοποίηση» δουλεύει πια και μετά τη σύνδεση με Google.",
-      "Επιλογή Ελληνικά/English στην οθόνη σύνδεσης."
-    ],
-    "en": [
-      "Fix: \"Activate\" works after signing in with Google.",
-      "Greek/English choice on the sign-in screen."
-    ]
-  }
+ "2.4.15": {
+  "el": [
+   "Το πρόγραμμα εγκατάστασης δεν κλείνει πια απότομα στα Windows 11.",
+   "Οι ενημερώσεις μπαίνουν μόνες τους: η εφαρμογή κλείνει και ξανανοίγει, χωρίς παράθυρα εγκατάστασης.",
+   "Διορθώθηκε η πρώτη λήψη της αναγνώρισης και της μετάφρασης όταν το όνομα χρήστη των Windows έχει ελληνικά.",
+   "Αν ο server δεν απαντά, η εφαρμογή δουλεύει κανονικά έως 14 μέρες και δεν σε αποσυνδέει.",
+   "Ο ίδιος υπολογιστής δεν μετράει πια για δεύτερος όταν αλλάζεις Wi-Fi, καλώδιο ή VPN.",
+   "Νέα επιλογή: σύνδεση με Google από τον browser σου."
+  ],
+  "en": [
+   "The installer no longer closes unexpectedly on Windows 11.",
+   "Updates install by themselves: the app closes and opens again, with no setup windows.",
+   "Fixed the first download of recognition and translation when the Windows user name has Greek letters.",
+   "If the server does not answer, the app keeps working for up to 14 days and does not sign you out.",
+   "The same computer no longer counts as a second one when you change Wi-Fi, cable or VPN.",
+   "New option: sign in with Google in your own browser."
+  ]
+ },
+ "2.4.14": {
+  "el": [
+   "Το κουμπί «Συνέχεια με Google» φαίνεται πάντα στην οθόνη σύνδεσης (σε δίκτυα δουλειάς μπορεί να έλειπε).",
+   "Αν η σελίδα της Google δεν ανοίγει, εμφανίζεται μήνυμα αντί για κενό παράθυρο."
+  ],
+  "en": [
+   "The \"Continue with Google\" button is always shown on the sign-in screen (it could be missing on work networks).",
+   "If the Google page cannot open, a message is shown instead of a blank window."
+  ]
+ },
+ "2.4.13": {
+  "el": [
+   "Νέα αρχική οθόνη: το ραβδί αναδύεται στο κέντρο και το όνομα γράφεται σαν υπότιτλος, με τονισμένο το «caster».",
+   "Ο ήχος και το animation ξεκινούν μαζί, μόλις εμφανιστεί το παράθυρο."
+  ],
+  "en": [
+   "New start screen: the staff rises in the centre and the name is written like a subtitle, with \"caster\" highlighted.",
+   "Sound and animation start together, as soon as the window appears."
+  ]
+ },
+ "2.4.12": {
+  "el": [
+   "Στη φόρτωση οι γραμμές υποτίτλων βγαίνουν πιο χαμηλά από το ραβδί."
+  ],
+  "en": [
+   "While loading, the subtitle lines come out lower from the staff."
+  ]
+ },
+ "2.4.11": {
+  "el": [
+   "Νέος υπότιτλος με το χέρι: κουμπί «＋ Υπότιτλος» κάτω από το βίντεο, ή διπλό κλικ σε κενό σημείο της γραμμής χρόνου.",
+   "Το Ctrl+Z / Ctrl+Y δουλεύουν και με ελληνικό πληκτρολόγιο."
+  ],
+  "en": [
+   "Add a caption by hand: \"＋ Caption\" under the video, or double-click an empty spot on the timeline.",
+   "Ctrl+Z / Ctrl+Y also work with the Greek keyboard."
+  ]
+ },
+ "2.4.10": {
+  "el": [
+   "Διόρθωση: οι αυτόματες ενημερώσεις κατεβαίνουν κανονικά (πριν σταματούσαν χωρίς μήνυμα)."
+  ],
+  "en": [
+   "Fix: automatic updates now download (before, they stopped without a message)."
+  ]
+ },
+ "2.4.9": {
+  "el": [
+   "Όταν βγαίνει νέα έκδοση, η εφαρμογή σε ρωτάει πρώτα, σου λέει τι νέο έχει και δείχνει την πρόοδο της λήψης.",
+   "Ρυθμίσεις → Ενημερώσεις: η έκδοσή σου, η τελευταία έκδοση και κουμπί «Έλεγχος για ενημερώσεις»."
+  ],
+  "en": [
+   "When a new version comes out, the app asks first, tells you what's new and shows the download progress.",
+   "Settings → Updates: your version, the latest version and a \"Check for updates\" button."
+  ]
+ },
+ "2.4.8": {
+  "el": [
+   "Ήχος του ραβδιού όταν ανοίγει η εφαρμογή (κλείνει στις Ρυθμίσεις).",
+   "Στη φόρτωση το ραβδί «γράφει» υπότιτλους."
+  ],
+  "en": [
+   "Staff sound when the app opens (can be turned off in Settings).",
+   "While loading, the staff casts subtitle lines."
+  ]
+ },
+ "2.4.7": {
+  "el": [
+   "Ορθογραφία με βάση το νόημα: το τοπικό AI διορθώνει λέξεις που ακούγονται ίδια (σχόλιο/σχολείο, τύχη/τείχη).",
+   "Νέο προεπιλεγμένο θέμα: Αμέθυστος φωτεινό."
+  ],
+  "en": [
+   "Spelling from context: the local AI fixes Greek words that sound the same.",
+   "New default theme: Amethyst light."
+  ]
+ },
+ "2.4.6": {
+  "el": [
+   "Η οθόνη σύνδεσης δείχνει πότε είναι έτοιμη μια ενημέρωση."
+  ],
+  "en": [
+   "The sign-in screen shows when an update is ready."
+  ]
+ },
+ "2.4.5": {
+  "el": [
+   "Διόρθωση: η «Ενεργοποίηση» δουλεύει πια και μετά τη σύνδεση με Google.",
+   "Επιλογή Ελληνικά/English στην οθόνη σύνδεσης."
+  ],
+  "en": [
+   "Fix: \"Activate\" works after signing in with Google.",
+   "Greek/English choice on the sign-in screen."
+  ]
+ }
 }

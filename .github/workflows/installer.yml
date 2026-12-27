@@ -9,7 +9,8 @@ permissions:
   contents: write
 jobs:
   build:
-    runs-on: windows-latest
+    # the old installer engine crashed on this Windows (same core as Windows 11 24H2) in 1 of 4 tries
+    runs-on: windows-2025
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
@@ -25,13 +26,33 @@ jobs:
           mkdir -p app && cd app && unzip -q ../app.zip && ls
       - name: Installer
         shell: bash
-        env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           VER=$(node -p "require('./input/build.json').version")
+          echo "VER=$VER" >> $GITHUB_ENV
           cd main/installer
-          npm init -y >/dev/null && npm pkg set name=subcaster description=Subcaster "author=Antigoni Roumelioti" && npm i -D electron-builder@25.1.8 >/dev/null
-          npx electron-builder --config builder.json --win nsis --x64 --prepackaged ../../app/Subcaster -c.extraMetadata.version=$VER --publish always
-          ls out
+          npm init -y >/dev/null && npm pkg set name=subcaster description=Subcaster "author=Antigoni Roumelioti" && npm i -D electron-builder@26.18.0 >/dev/null
+          npx electron-builder --config builder.json --win nsis --x64 --prepackaged ../../app/Subcaster -c.extraMetadata.version=$VER --publish never
+          ls -la out; cat out/latest.yml
+      - name: Try it before anyone gets it
+        shell: pwsh
+        run: |
+          $f = "main\installer\out\Subcaster-Setup-$env:VER.exe"; $d = "$env:LOCALAPPDATA\Programs\Subcaster"; $bad = 0
+          foreach ($i in 1..12) {
+            $p = Start-Process $f -ArgumentList '/S' -PassThru -Wait
+            $ok = ($p.ExitCode -eq 0) -and (Test-Path "$d\Subcaster.exe"); if (-not $ok) { $bad++ }
+            "try $i exit $($p.ExitCode) ok $ok"
+            if ($i -lt 12) { Start-Process "$d\Uninstall Subcaster.exe" -ArgumentList '/S' -Wait; Start-Sleep 8 }
+          }
+          Start-Process "$d\Subcaster.exe"; Start-Sleep 25
+          $n = (Get-Process Subcaster -ErrorAction SilentlyContinue).Count; "app processes: $n, windows: $((Get-Process Subcaster -ErrorAction SilentlyContinue | Where-Object MainWindowTitle).MainWindowTitle)"
+          Stop-Process -Name Subcaster -Force -ErrorAction SilentlyContinue
+          if ($bad -or $n -lt 3) { Write-Error "the installer failed $bad times, app processes $n"; exit 1 }
+      - name: Publish
+        shell: bash
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          cd main/installer/out
+          gh release create "v$VER" "Subcaster-Setup-$VER.exe" "Subcaster-Setup-$VER.exe.blockmap" latest.yml --repo "${{ github.repository }}" --target main --title "$VER" --notes "Subcaster $VER"
       - name: Clean up the input branch
         if: success()
         shell: bash

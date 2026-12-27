@@ -44,5 +44,8 @@
    "releaseType": "release"
   }
  ],
- "electronVersion": "45.1.0"
+ "electronVersion": "45.1.0",
+ "toolsets": {
+  "nsis": "1.2.1"
+ }
 }
