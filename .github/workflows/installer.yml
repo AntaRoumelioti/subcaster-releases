@@ -31,6 +31,12 @@ jobs:
           echo "VER=$VER" >> $GITHUB_ENV
           cd main/installer
           npm init -y >/dev/null && npm pkg set name=subcaster description=Subcaster "author=Antigoni Roumelioti" && npm i -D electron-builder@26.18.0 >/dev/null
+          # makensis is called directly: the .cmd wrapper of this bundle breaks arguments with quotes
+          curl -sSL -o ../../nsis.tgz https://github.com/electron-userland/electron-builder-binaries/releases/download/nsis@1.2.1/nsis-bundle-3.12.tar.gz
+          echo "56997fdefe25e7928a1a68b4583d08b240b66cf660234053b20131a74cc082f4 *../../nsis.tgz" | sha256sum -c
+          mkdir -p ../../nsis && tar -xzf ../../nsis.tgz -C ../../nsis
+          B=$(cd ../../nsis/nsis-bundle && pwd -W); cp $B/elevate.exe $B/windows/; [ -f $B/windows/Bin/makensis.exe ] || cp $B/windows/makensis.exe $B/windows/Bin/
+          export ELECTRON_BUILDER_NSIS_DIR="$B/windows" ELECTRON_BUILDER_NSIS_RESOURCES_DIR="$B"
           npx electron-builder --config builder.json --win nsis --x64 --prepackaged ../../app/Subcaster -c.extraMetadata.version=$VER --publish never
           ls -la out; cat out/latest.yml
       - name: Try it before anyone gets it
