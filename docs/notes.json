@@ -1,4 +1,20 @@
 {
+ "2.4.16": {
+  "el": [
+   "Μικτές γλώσσες στο ίδιο βίντεο: ελληνικά, αγγλικά και κορεατικά, κάθε φράση στη γλώσσα που ειπώθηκε. Διάλεξε «Αυτόματα».",
+   "Η μετάφραση (και τα κορεατικά) δουλεύει και σε υπολογιστές που τους έλειπαν αρχεία των Windows και κολλούσε.",
+   "Φράσεις που είναι ήδη στη γλώσσα της μετάφρασης μένουν όπως ειπώθηκαν.",
+   "Πάνω από τους υπότιτλους φαίνονται πάντα τα «Διορθώσεις», «Μετάφραση» και «Αντικατάσταση», και σε μικρή οθόνη.",
+   "Πιο καθαρά ονόματα σε κουμπιά και μενού."
+  ],
+  "en": [
+   "Mixed languages in one video: Greek, English and Korean, each phrase in the language it was spoken. Choose \"Automatic\".",
+   "Translation (and Korean) now works on computers that were missing Windows files, where it used to hang.",
+   "Phrases already in the translation language stay as they were said.",
+   "\"Fixes\", \"Translate\" and \"Replace\" are always visible above the captions, on small screens too.",
+   "The tour and all the lessons are now in English too, with clearer button names."
+  ]
+ },
  "2.4.15": {
   "el": [
    "Το πρόγραμμα εγκατάστασης δεν κλείνει πια απότομα στα Windows 11.",
